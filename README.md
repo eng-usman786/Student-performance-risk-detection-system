@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🇵🇰 Pakistani Student Management System — Flask + Machine Learning
 
 A full-stack web application tailored for the **Pakistani school/college system** that manages student records (add / view / search / update / delete) and predicts whether a student is at risk of a **good**, **fair**, or **poor** grade using a trained ML model.
@@ -144,3 +145,7 @@ Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta, Si
 - Duplicate student IDs rejected
 - Missing model files handled gracefully
 - All validation errors shown as flash messages
+=======
+# Student-performance-risk-detection-system
+🇵🇰 Pakistani Student Management System ,Flask + Machine Learning  A full-stack web application tailored for the Pakistani school/college system that manages student records (add / view / search / update / delete) and predicts whether a student is at risk of a good, fair, or poor grade using a trained ML model.
+>>>>>>> 5902478354bf31200a00dae84d13987d76fc011e
