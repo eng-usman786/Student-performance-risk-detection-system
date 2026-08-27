@@ -1,0 +1,83 @@
+/* ── Pakistani theme colours ─────────────────────────────────────── */
+:root {
+  --pk-green:      #006400;
+  --pk-green-mid:  #1a7a1a;
+  --pk-green-lite: #e8f5e9;
+  --pk-white:      #ffffff;
+}
+
+body {
+  background: #f5f7f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.pk-navbar {
+  background: linear-gradient(135deg, var(--pk-green) 0%, var(--pk-green-mid) 100%);
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+/* Card header */
+.pk-card-header {
+  background: linear-gradient(135deg, var(--pk-green) 0%, var(--pk-green-mid) 100%);
+  color: var(--pk-white);
+  border-radius: 0.375rem 0.375rem 0 0;
+  padding: 0.9rem 1.25rem;
+}
+
+/* Table */
+.pk-thead {
+  background: var(--pk-green-lite);
+}
+.pk-thead th {
+  color: var(--pk-green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 2px solid #a5d6a7;
+}
+.table-hover tbody tr:hover {
+  background: var(--pk-green-lite);
+}
+
+/* Avatar circle */
+.pk-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--pk-green);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Student header card */
+.pk-student-header {
+  border-left: 5px solid var(--pk-green) !important;
+  background: #fff;
+}
+
+/* Green text utility */
+.text-green { color: var(--pk-green) !important; }
+
+/* Buttons override for green */
+.btn-success {
+  background-color: var(--pk-green);
+  border-color: var(--pk-green);
+}
+.btn-success:hover {
+  background-color: var(--pk-green-mid);
+  border-color: var(--pk-green-mid);
+}
+
+/* Progress bar */
+.progress { border-radius: 8px; background: #e0e0e0; }
+.progress-bar { border-radius: 8px; }
+
+/* Footer */
+footer { background: #fff; }

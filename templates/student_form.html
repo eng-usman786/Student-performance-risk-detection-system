@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Student — PK Student MS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-header pk-card-header">
+        <h5 class="mb-0 fw-bold">
+          <i class="fa fa-{{ 'user-plus' if action == 'Add' else 'user-pen' }} me-2"></i>
+          {{ action }} Student
+        </h5>
+      </div>
+      <div class="card-body p-4">
+        <form method="post" novalidate>
+
+          <!-- ID & Name -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label fw-semibold">Student ID <span class="text-danger">*</span></label>
+              <input type="text" name="student_id" class="form-control"
+                     value="{{ form_data.get('student_id','') }}"
+                     {% if action == 'Edit' %}readonly{% endif %}
+                     placeholder="e.g. 2024-001" required>
+            </div>
+            <div class="col-md-7">
+              <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <input type="text" name="name" class="form-control"
+                     value="{{ form_data.get('name','') }}"
+                     placeholder="e.g. Ahmed Ali Khan" required>
+            </div>
+          </div>
+
+          <!-- Department & Grade Level -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+              <select name="department" class="form-select" required>
+                <option value="">-- Select --</option>
+                {% for d in departments %}
+                  <option value="{{ d }}" {{ 'selected' if form_data.get('department')==d }}>{{ d }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Grade Level <span class="text-danger">*</span></label>
+              <select name="grade_level" class="form-select" required>
+                <option value="">-- Select --</option>
+                {% for g in grade_levels %}
+                  <option value="{{ g }}" {{ 'selected' if form_data.get('grade_level')==g }}>{{ g }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <!-- School & City -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">School / College Name <span class="text-danger">*</span></label>
+              <input type="text" name="school" class="form-control"
+                     value="{{ form_data.get('school','') }}"
+                     placeholder="e.g. Govt. High School Lahore">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+              <select name="city" class="form-select" required>
+                <option value="">-- Select --</option>
+                {% for c in cities %}
+                  <option value="{{ c }}" {{ 'selected' if form_data.get('city')==c }}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <!-- Gender, Age, Address -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+              <select name="gender" class="form-select" required>
+                <option value="">--</option>
+                <option value="M" {{ 'selected' if form_data.get('gender')=='M' }}>Male</option>
+                <option value="F" {{ 'selected' if form_data.get('gender')=='F' }}>Female</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Age <span class="text-danger">*</span></label>
+              <input type="number" name="age" class="form-control" min="5" max="30"
+                     value="{{ form_data.get('age','') }}" placeholder="e.g. 16">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Address Type <span class="text-danger">*</span></label>
+              <select name="address" class="form-select" required>
+                <option value="">--</option>
+                <option value="U" {{ 'selected' if form_data.get('address')=='U' }}>Urban</option>
+                <option value="R" {{ 'selected' if form_data.get('address')=='R' }}>Rural</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Guardian & Internet -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Guardian <span class="text-danger">*</span></label>
+              <select name="guardian" class="form-select" required>
+                <option value="">-- Select --</option>
+                <option value="mother" {{ 'selected' if form_data.get('guardian')=='mother' }}>Mother</option>
+                <option value="father" {{ 'selected' if form_data.get('guardian')=='father' }}>Father</option>
+                <option value="other" {{ 'selected' if form_data.get('guardian')=='other' }}>Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Internet at Home <span class="text-danger">*</span></label>
+              <select name="internet" class="form-select" required>
+                <option value="">-- Select --</option>
+                <option value="yes" {{ 'selected' if form_data.get('internet')=='yes' }}>Yes</option>
+                <option value="no" {{ 'selected' if form_data.get('internet')=='no' }}>No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success fw-semibold px-4">
+              <i class="fa fa-save me-1"></i>{{ action }} Student
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

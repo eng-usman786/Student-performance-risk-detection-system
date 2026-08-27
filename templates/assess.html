@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Assess Risk — {{ student.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <!-- Student header -->
+    <div class="card border-0 shadow-sm mb-4 pk-student-header">
+      <div class="card-body d-flex align-items-center gap-3 py-3">
+        <div class="pk-avatar">{{ student.name[0] }}</div>
+        <div>
+          <h5 class="mb-0 fw-bold">{{ student.name }}</h5>
+          <span class="text-muted small">{{ student.student_id }} &bull; {{ student.department }} &bull; {{ student.grade_level }}</span>
+        </div>
+        {% if student.risk_label %}
+          {% set bc = {"good": "success", "fair": "warning", "poor": "danger"} %}
+          <span class="ms-auto badge bg-{{ bc.get(student.risk_label, 'secondary') }} fs-6 text-uppercase px-3 py-2">
+            {{ student.risk_label }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Result banner -->
+    {% if result %}
+      {% set bc = {"good": "success", "fair": "warning", "poor": "danger"} %}
+      {% set icon = {"good": "fa-circle-check", "fair": "fa-circle-exclamation", "poor": "fa-circle-xmark"} %}
+      <div class="alert alert-{{ bc.get(result.label, 'secondary') }} shadow-sm mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <i class="fa {{ icon.get(result.label, 'fa-brain') }} fa-2x"></i>
+          <div>
+            <strong class="fs-5 text-uppercase">Grade Risk: {{ result.label }}</strong>
+            <div class="mt-1 small">
+              {% for lbl, prob in result.probs.items() %}
+                <span class="me-3">{{ lbl|capitalize }}: <strong>{{ "%.1f"|format(prob*100) }}%</strong></span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <!-- Probability bars -->
+        <div class="mt-3">
+          {% for lbl, prob in result.probs.items() %}
+            {% set bar_color = {"good": "bg-success", "fair": "bg-warning", "poor": "bg-danger"} %}
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="small text-capitalize" style="width:50px">{{ lbl }}</span>
+              <div class="progress flex-grow-1" style="height:12px;">
+                <div class="progress-bar {{ bar_color.get(lbl,'bg-secondary') }}"
+                     style="width:{{ (prob*100)|round(1) }}%"></div>
+              </div>
+              <span class="small fw-semibold" style="width:45px">{{ "%.1f"|format(prob*100) }}%</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Assessment form -->
+    <div class="card border-0 shadow-sm">
+      <div class="card-header pk-card-header">
+        <h5 class="mb-0 fw-bold"><i class="fa fa-brain me-2"></i>Academic Risk Assessment</h5>
+        <small class="text-white-50">Fill in academic details to predict grade outcome</small>
+      </div>
+      <div class="card-body p-4">
+        <form method="post">
+          <div class="row g-3">
+            {% for field in fields %}
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">
+                  {{ field.label }}
+                  {% if field.required %}<span class="text-danger">*</span>{% endif %}
+                </label>
+
+                {% if field.type == "select" %}
+                  <select name="{{ field.name }}" class="form-select" required>
+                    <option value="">-- Select --</option>
+                    {% for choice in field.choices %}
+                      <option value="{{ choice }}"
+                        {{ 'selected' if form_data.get(field.name) == choice }}>
+                        {{ choice }}
+                      </option>
+                    {% endfor %}
+                  </select>
+
+                {% elif field.type == "number" %}
+                  <input type="number" name="{{ field.name }}" class="form-control"
+                         min="{{ field.min }}" max="{{ field.max }}"
+                         value="{{ form_data.get(field.name, '') }}"
+                         placeholder="{{ field.min }}–{{ field.max }}" required>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary fw-semibold px-4">
+              <i class="fa fa-brain me-1"></i>Run Assessment
+            </button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Back to List</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
